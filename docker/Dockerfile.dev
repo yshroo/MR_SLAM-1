@@ -1,0 +1,60 @@
+# MR_SLAM Development Dockerfile
+# Supports both ROS 1 (Noetic) and ROS 2 (Humble)
+
+ARG ROS_VERSION=1
+ARG BASE_IMAGE=ros:noetic
+
+FROM ${BASE_IMAGE}
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install common dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    git \
+    wget \
+    curl \
+    vim \
+    tmux \
+    python3-pip \
+    libboost-all-dev \
+    libeigen3-dev \
+    libpcl-dev \
+    libopencv-dev \
+    libgtest-dev \
+    libomp-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install ROS-specific packages
+ARG ROS_VERSION
+RUN if [ "$ROS_VERSION" = "1" ]; then \
+        apt-get update && apt-get install -y --no-install-recommends \
+            ros-noetic-pcl-ros \
+            ros-noetic-sensor-msgs \
+            ros-noetic-geometry-msgs \
+            ros-noetic-nav-msgs \
+            ros-noetic-tf2 \
+            ros-noetic-tf2-ros \
+            python3-catkin-tools \
+        && rm -rf /var/lib/apt/lists/*; \
+    else \
+        apt-get update && apt-get install -y --no-install-recommends \
+            ros-humble-pcl-ros \
+            ros-humble-sensor-msgs \
+            ros-humble-geometry-msgs \
+            ros-humble-nav-msgs \
+            ros-humble-tf2 \
+            ros-humble-tf2-ros \
+        && rm -rf /var/lib/apt/lists/*; \
+    fi
+
+# Create workspace
+WORKDIR /workspace
+
+# Setup entrypoint
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["bash"]

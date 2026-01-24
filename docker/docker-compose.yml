@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # ROS 1 (Noetic) development environment
+  mr-slam-ros1:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+      args:
+        ROS_VERSION: 1
+        BASE_IMAGE: ros:noetic
+    image: mr-slam:ros1-dev
+    container_name: mr-slam-ros1-dev
+    volumes:
+      - ..:/workspace/MR_SLAM:cached
+      - ros1-build:/workspace/build
+    environment:
+      - DISPLAY=${DISPLAY:-}
+      - QT_X11_NO_MITSHM=1
+    network_mode: host
+    privileged: true
+    stdin_open: true
+    tty: true
+
+  # ROS 2 (Humble) development environment
+  mr-slam-ros2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+      args:
+        ROS_VERSION: 2
+        BASE_IMAGE: ros:humble
+    image: mr-slam:ros2-dev
+    container_name: mr-slam-ros2-dev
+    volumes:
+      - ..:/workspace/MR_SLAM:cached
+      - ros2-build:/workspace/build
+    environment:
+      - DISPLAY=${DISPLAY:-}
+      - QT_X11_NO_MITSHM=1
+    network_mode: host
+    privileged: true
+    stdin_open: true
+    tty: true
+
+volumes:
+  ros1-build:
+  ros2-build:
