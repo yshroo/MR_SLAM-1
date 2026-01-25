@@ -1,0 +1,40 @@
+name: mr_slam_ros2
+channels:
+  - conda-forge
+  - robostack-staging
+dependencies:
+  # ROS 2 Humble
+  - ros-humble-desktop
+  - ros-humble-ament-cmake
+  - ros-humble-rclcpp
+  - ros-humble-rclpy
+  - ros-humble-sensor-msgs
+  - ros-humble-geometry-msgs
+  - ros-humble-nav-msgs
+  - ros-humble-tf2-ros
+  - ros-humble-tf2-eigen
+  - ros-humble-pcl-conversions
+  - ros-humble-rviz2
+  - ros-humble-rosbag2
+
+  # Build tools
+  - cmake>=3.16
+  - ninja
+  - pkg-config
+  - colcon-common-extensions
+
+  # Dependencies
+  - eigen
+  - pcl>=1.12
+  - opencv>=4.5
+  - boost
+  - tbb
+
+  # Python
+  - python>=3.10
+  - numpy
+  - scipy
+
+  # Testing
+  - gtest
+  - pytest

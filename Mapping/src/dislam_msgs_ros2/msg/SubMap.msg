@@ -1,0 +1,4 @@
+sensor_msgs/PointCloud2 submap
+sensor_msgs/PointCloud2 keyframe_pc
+sensor_msgs/Image ortho_image
+geometry_msgs/Pose pose

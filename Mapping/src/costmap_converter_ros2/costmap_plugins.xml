@@ -1,0 +1,16 @@
+<library path="pointmap_layer">
+  <class type="costmap_converter_ros2::PointMapLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>
+      Costmap layer that creates obstacle costs from point cloud map data.
+      Supports traversability-based and height-based obstacle detection.
+    </description>
+  </class>
+</library>
+<library path="elevationmap_layer">
+  <class type="costmap_converter_ros2::ElevationMapLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>
+      Costmap layer that creates obstacle costs from elevation map data.
+      Uses traversability values from grid map representation.
+    </description>
+  </class>
+</library>

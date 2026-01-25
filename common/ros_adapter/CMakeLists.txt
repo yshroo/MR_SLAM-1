@@ -8,6 +8,9 @@ if(USE_ROS2)
     find_package(sensor_msgs QUIET)
     find_package(geometry_msgs QUIET)
     find_package(nav_msgs QUIET)
+    find_package(tf2_ros QUIET)
+    find_package(tf2_eigen QUIET)
+    find_package(pcl_conversions QUIET)
 
     if(NOT rclcpp_FOUND)
         message(WARNING "ROS 2 (rclcpp) not found - ROS adapter will not be built")
@@ -22,6 +25,8 @@ else()
     find_package(sensor_msgs QUIET)
     find_package(geometry_msgs QUIET)
     find_package(nav_msgs QUIET)
+    find_package(tf QUIET)
+    find_package(pcl_ros QUIET)
 
     if(NOT roscpp_FOUND)
         message(WARNING "ROS 1 (roscpp) not found - ROS adapter will not be built")
@@ -56,7 +61,12 @@ if(USE_ROS2)
             ${sensor_msgs_TARGETS}
             ${geometry_msgs_TARGETS}
             ${nav_msgs_TARGETS}
+            tf2_ros::tf2_ros
+            tf2_eigen::tf2_eigen
     )
+    if(pcl_conversions_FOUND)
+        target_link_libraries(ros_adapter PUBLIC ${pcl_conversions_TARGETS})
+    endif()
 else()
     add_library(ros_adapter
         src/ros1_impl.cpp
@@ -69,7 +79,11 @@ else()
             ${sensor_msgs_LIBRARIES}
             ${geometry_msgs_LIBRARIES}
             ${nav_msgs_LIBRARIES}
+            ${tf_LIBRARIES}
     )
+    if(pcl_ros_FOUND)
+        target_link_libraries(ros_adapter PUBLIC ${pcl_ros_LIBRARIES})
+    endif()
     target_include_directories(ros_adapter
         PUBLIC
             ${roscpp_INCLUDE_DIRS}
@@ -77,7 +91,11 @@ else()
             ${sensor_msgs_INCLUDE_DIRS}
             ${geometry_msgs_INCLUDE_DIRS}
             ${nav_msgs_INCLUDE_DIRS}
+            ${tf_INCLUDE_DIRS}
     )
+    if(pcl_ros_FOUND)
+        target_include_directories(ros_adapter PUBLIC ${pcl_ros_INCLUDE_DIRS})
+    endif()
 endif()
 
 target_include_directories(ros_adapter

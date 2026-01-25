@@ -156,6 +156,29 @@ public:
      */
     void logDebug(const std::string& message);
 
+    /**
+     * @brief Send a transform via TF2
+     * @param transform Transform to broadcast
+     */
+    void sendTransform(const TransformStamped& transform);
+
+    /**
+     * @brief Send a static transform via TF2
+     * @param transform Static transform to broadcast
+     */
+    void sendStaticTransform(const TransformStamped& transform);
+
+    /**
+     * @brief Lookup a transform via TF2
+     * @param target_frame Target frame
+     * @param source_frame Source frame
+     * @param time Time for transform lookup
+     * @param transform Output transform
+     * @return true if lookup succeeded
+     */
+    bool lookupTransform(const std::string& target_frame, const std::string& source_frame,
+                         const Time& time, TransformStamped& transform);
+
 private:
     std::unique_ptr<NodeImpl> impl_;
 };

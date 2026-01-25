@@ -1,0 +1,47 @@
+/**:
+  ros__parameters:
+    # Common settings
+    common:
+      lid_topic: "/velodyne_points"
+      imu_topic: "/imu/data"
+      time_sync_en: false
+
+    # Preprocessing
+    preprocess:
+      lidar_type: 2  # 1: Livox, 2: Velodyne, 3: Ouster
+      scan_line: 32
+      blind: 4.0
+
+    # Mapping parameters
+    mapping:
+      acc_cov: 0.1
+      gyr_cov: 0.1
+      b_acc_cov: 0.0001
+      b_gyr_cov: 0.0001
+      fov_degree: 180.0
+      det_range: 100.0
+      extrinsic_est_en: true
+      extrinsic_T: [0.0, 0.0, 0.28]
+      extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+
+    # Filter sizes
+    filter:
+      filter_size_corner: 0.5
+      filter_size_surf: 0.5
+      filter_size_map: 0.5
+      cube_side_length: 200.0
+
+    # Max iterations
+    max_iteration: 4
+
+    # Publishing
+    publish:
+      path_en: true
+      scan_publish_en: true
+      dense_publish_en: true
+      scan_bodyframe_pub_en: true
+
+    # PCD saving
+    pcd_save:
+      pcd_save_en: false
+      interval: -1

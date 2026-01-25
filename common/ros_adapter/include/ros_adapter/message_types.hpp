@@ -200,13 +200,34 @@ struct Imu {
 };
 
 /**
+ * @brief Transform (translation + rotation)
+ */
+struct Transform {
+    Vector3 translation;
+    Quaternion rotation;
+
+    Eigen::Isometry3d toEigen() const {
+        Eigen::Isometry3d iso = Eigen::Isometry3d::Identity();
+        iso.translation() = translation.toEigen();
+        iso.linear() = rotation.toEigen().toRotationMatrix();
+        return iso;
+    }
+
+    static Transform fromEigen(const Eigen::Isometry3d& iso) {
+        Transform t;
+        t.translation = Vector3::fromEigen(iso.translation());
+        t.rotation = Quaternion::fromEigen(Eigen::Quaterniond(iso.linear()));
+        return t;
+    }
+};
+
+/**
  * @brief Transform stamped message
  */
 struct TransformStamped {
     Header header;
     std::string child_frame_id;
-    Vector3 translation;
-    Quaternion rotation;
+    Transform transform;
 };
 
 }  // namespace ros_adapter

@@ -9,6 +9,10 @@
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <geometry_msgs/msg/transform_stamped.hpp>
 #include <nav_msgs/msg/odometry.hpp>
+#include <tf2_ros/transform_broadcaster.h>
+#include <tf2_ros/static_transform_broadcaster.h>
+#include <tf2_ros/buffer.h>
+#include <tf2_ros/transform_listener.h>
 
 #include <thread>
 #include <chrono>
@@ -300,11 +304,80 @@ public:
     void logError(const std::string& msg) { RCLCPP_ERROR(node_->get_logger(), "%s", msg.c_str()); }
     void logDebug(const std::string& msg) { RCLCPP_DEBUG(node_->get_logger(), "%s", msg.c_str()); }
 
+    // TF2 methods
+    void sendTransform(const TransformStamped& transform) {
+        if (!tf_broadcaster_) {
+            tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*node_);
+        }
+        geometry_msgs::msg::TransformStamped ros_tf;
+        ros_tf.header.stamp.sec = transform.header.stamp.sec();
+        ros_tf.header.stamp.nanosec = transform.header.stamp.nsec();
+        ros_tf.header.frame_id = transform.header.frame_id;
+        ros_tf.child_frame_id = transform.child_frame_id;
+        ros_tf.transform.translation.x = transform.transform.translation.x;
+        ros_tf.transform.translation.y = transform.transform.translation.y;
+        ros_tf.transform.translation.z = transform.transform.translation.z;
+        ros_tf.transform.rotation.x = transform.transform.rotation.x;
+        ros_tf.transform.rotation.y = transform.transform.rotation.y;
+        ros_tf.transform.rotation.z = transform.transform.rotation.z;
+        ros_tf.transform.rotation.w = transform.transform.rotation.w;
+        tf_broadcaster_->sendTransform(ros_tf);
+    }
+
+    void sendStaticTransform(const TransformStamped& transform) {
+        if (!static_tf_broadcaster_) {
+            static_tf_broadcaster_ = std::make_unique<tf2_ros::StaticTransformBroadcaster>(*node_);
+        }
+        geometry_msgs::msg::TransformStamped ros_tf;
+        ros_tf.header.stamp.sec = transform.header.stamp.sec();
+        ros_tf.header.stamp.nanosec = transform.header.stamp.nsec();
+        ros_tf.header.frame_id = transform.header.frame_id;
+        ros_tf.child_frame_id = transform.child_frame_id;
+        ros_tf.transform.translation.x = transform.transform.translation.x;
+        ros_tf.transform.translation.y = transform.transform.translation.y;
+        ros_tf.transform.translation.z = transform.transform.translation.z;
+        ros_tf.transform.rotation.x = transform.transform.rotation.x;
+        ros_tf.transform.rotation.y = transform.transform.rotation.y;
+        ros_tf.transform.rotation.z = transform.transform.rotation.z;
+        ros_tf.transform.rotation.w = transform.transform.rotation.w;
+        static_tf_broadcaster_->sendTransform(ros_tf);
+    }
+
+    bool lookupTransform(const std::string& target_frame, const std::string& source_frame,
+                         const Time& time, TransformStamped& transform) {
+        if (!tf_buffer_) {
+            tf_buffer_ = std::make_unique<tf2_ros::Buffer>(node_->get_clock());
+            tf_listener_ = std::make_unique<tf2_ros::TransformListener>(*tf_buffer_);
+        }
+        try {
+            rclcpp::Time ros_time(time.sec(), time.nsec(), RCL_ROS_TIME);
+            auto ros_tf = tf_buffer_->lookupTransform(target_frame, source_frame, ros_time);
+            transform.header.stamp = Time(ros_tf.header.stamp.sec, ros_tf.header.stamp.nanosec);
+            transform.header.frame_id = ros_tf.header.frame_id;
+            transform.child_frame_id = ros_tf.child_frame_id;
+            transform.transform.translation.x = ros_tf.transform.translation.x;
+            transform.transform.translation.y = ros_tf.transform.translation.y;
+            transform.transform.translation.z = ros_tf.transform.translation.z;
+            transform.transform.rotation.x = ros_tf.transform.rotation.x;
+            transform.transform.rotation.y = ros_tf.transform.rotation.y;
+            transform.transform.rotation.z = ros_tf.transform.rotation.z;
+            transform.transform.rotation.w = ros_tf.transform.rotation.w;
+            return true;
+        } catch (const tf2::TransformException& ex) {
+            RCLCPP_WARN(node_->get_logger(), "TF lookup failed: %s", ex.what());
+            return false;
+        }
+    }
+
 private:
     std::string name_;
     rclcpp::Node::SharedPtr node_;
     std::vector<rclcpp::PublisherBase::SharedPtr> ros_publishers_;
     std::vector<rclcpp::SubscriptionBase::SharedPtr> ros_subscribers_;
+    std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster_;
+    std::unique_ptr<tf2_ros::StaticTransformBroadcaster> static_tf_broadcaster_;
+    std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
+    std::unique_ptr<tf2_ros::TransformListener> tf_listener_;
 };
 
 // Template specializations for PointCloud2
@@ -521,6 +594,12 @@ void Node::logInfo(const std::string& msg) { impl_->logInfo(msg); }
 void Node::logWarn(const std::string& msg) { impl_->logWarn(msg); }
 void Node::logError(const std::string& msg) { impl_->logError(msg); }
 void Node::logDebug(const std::string& msg) { impl_->logDebug(msg); }
+void Node::sendTransform(const TransformStamped& tf) { impl_->sendTransform(tf); }
+void Node::sendStaticTransform(const TransformStamped& tf) { impl_->sendStaticTransform(tf); }
+bool Node::lookupTransform(const std::string& target, const std::string& source,
+                           const Time& time, TransformStamped& tf) {
+    return impl_->lookupTransform(target, source, time, tf);
+}
 
 //-----------------------------------------------------------------------------
 // Global functions
