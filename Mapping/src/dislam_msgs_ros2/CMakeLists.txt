@@ -15,6 +15,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/DiSCO.msg"
   "msg/InterPR.msg"
   "msg/InterPRs.msg"
+  "srv/GetInitMap.srv"
   DEPENDENCIES builtin_interfaces geometry_msgs sensor_msgs
 )
 

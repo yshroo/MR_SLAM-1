@@ -1,0 +1,33 @@
+/**:
+  ros__parameters:
+    # Robot configuration
+    robot_name: "robot_1"
+    robot_id: "0"
+
+    # Frame IDs
+    map_frame_id: "map"
+    base_frame_id: "base_link"
+    sensor_frame_id: "velodyne"
+    track_point_frame_id: "base_link"
+
+    # Topics
+    point_cloud_topic: "velodyne_points"
+    image_topic: "camera/image_raw"
+
+    # Map parameters
+    resolution: 0.1  # meters per cell
+    local_map_size: 20.0  # meters
+    min_height: -1.0  # relative to robot
+    max_height: 2.0   # relative to robot
+
+    # Traversability
+    traversability_threshold: 0.5
+
+    # Pose cache
+    robot_pose_cache_size: 200
+
+    # Synchronization
+    use_image_sync: false
+
+    # Publishing
+    publish_rate: 1.0  # Hz

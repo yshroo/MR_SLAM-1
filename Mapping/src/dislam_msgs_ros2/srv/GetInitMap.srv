@@ -1,0 +1,3 @@
+bool init_state
+---
+sensor_msgs/PointCloud2 submap

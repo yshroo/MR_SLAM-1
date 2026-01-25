@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>elevation_mapping_ros2</name>
+  <version>2.0.0</version>
+  <description>
+    ROS 2 port of elevation_mapping_periodical.
+    Creates 2.5D elevation maps from point cloud data for terrain analysis.
+  </description>
+
+  <maintainer email="user@example.com">MR_SLAM Team</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- ROS 2 core -->
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>visualization_msgs</depend>
+
+  <!-- TF2 -->
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_eigen</depend>
+  <depend>tf2_geometry_msgs</depend>
+
+  <!-- Message filters -->
+  <depend>message_filters</depend>
+
+  <!-- Point cloud -->
+  <depend>pcl_conversions</depend>
+
+  <!-- Image -->
+  <depend>cv_bridge</depend>
+  <depend>image_transport</depend>
+
+  <!-- Grid map (ROS 2) -->
+  <depend>grid_map_core</depend>
+  <depend>grid_map_ros</depend>
+  <depend>grid_map_msgs</depend>
+
+  <!-- Custom messages -->
+  <depend>dislam_msgs_ros2</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
