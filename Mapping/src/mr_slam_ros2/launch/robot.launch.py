@@ -85,7 +85,7 @@ def generate_launch_description():
         parameters=[
             PathJoinSubstitution([
                 fast_lio_share, 'config',
-                PythonExpression(["'", LaunchConfiguration('lidar_type'), ".yaml'"])
+                PythonExpression(["'", LaunchConfiguration('lidar_type'), "_ros2.yaml'"])
             ]),
             {
                 'use_sim_time': LaunchConfiguration('use_sim_time'),
@@ -98,6 +98,40 @@ def generate_launch_description():
         ]
     )
 
+    # LIO Publisher node (keyframe extraction)
+    lio_publisher_node = Node(
+        package='fast_lio_ros2',
+        executable='lio_publisher_ros2',
+        name='lio_publisher',
+        namespace=robot_namespace,
+        output='screen',
+        parameters=[
+            {
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
+                'namespace': robot_namespace,
+                'dis_th': 1.0,
+                'sensor_name': 'velodyne',
+                'voxel_size': 0.2,
+            },
+        ],
+    )
+
+    # Elevation Mapping node
+    elevation_mapping_node = Node(
+        package='elevation_mapping_ros2',
+        executable='elevation_mapping_node',
+        name='elevation_mapping',
+        namespace=robot_namespace,
+        output='screen',
+        parameters=[
+            {
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
+                'robot_name': robot_namespace,
+                'robot_id': LaunchConfiguration('robot_id'),
+            },
+        ],
+    )
+
     return LaunchDescription([
         robot_id_arg,
         lidar_type_arg,
@@ -105,4 +139,6 @@ def generate_launch_description():
         pointcloud_topic_arg,
         imu_topic_arg,
         fast_lio_node,
+        lio_publisher_node,
+        elevation_mapping_node,
     ])
