@@ -165,7 +165,7 @@ class DiSCONode(Node):
         self.loop_pub = self.create_publisher(Loops, '/loop_info', 10)
 
         # Create subscribers for each robot
-        self.subscriptions = []
+        self._submap_subs = []
         for i in range(self.num_robots):
             topic = f'/robot_{i+1}/submap'
             sub = self.create_subscription(
@@ -174,7 +174,7 @@ class DiSCONode(Node):
                 lambda msg, robot_id=i: self.submap_callback(msg, robot_id),
                 qos_profile
             )
-            self.subscriptions.append(sub)
+            self._submap_subs.append(sub)
             self.get_logger().info(f"Subscribed to {topic}")
 
         # Log file

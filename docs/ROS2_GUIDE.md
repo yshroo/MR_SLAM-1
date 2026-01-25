@@ -289,6 +289,53 @@ Elevation MapからNav2用コストマップへの変換。
 | `grid_size_y` | `1000` | グリッドY方向サイズ |
 | `resolution` | `0.1` | グリッド解像度 (m) |
 
+### disco_ros2
+
+DiSCO（Differentiable Scan Context）ループ検出ノード。学習ベースの場所認識。
+
+**ノード:**
+- `disco_node` - DiSCOループ検出ノード
+
+**パラメータ:**
+| パラメータ | デフォルト | 説明 |
+|-----------|----------|------|
+| `num_robots` | `3` | ロボット数 |
+| `num_ring` | `40` | リング数 |
+| `num_sector` | `120` | セクター数 |
+| `num_height` | `20` | 高さビン数 |
+| `icp_fitness_threshold` | `0.10` | ICP適合度閾値 |
+| `model_path` | `''` | 学習済みモデルパス |
+| `use_gpu` | `true` | GPU使用 |
+
+**依存関係（オプション）:**
+- PyTorch: ディープラーニング推論用
+- Open3D: 点群処理用
+- pygicp: 高速ICP用
+
+### ring_ros2
+
+RING/RING++/Scan Contextループ検出ノード。従来型の場所認識手法。
+
+**ノード:**
+- `ring_node` - RINGループ検出
+- `ring_plusplus_node` - RING++ループ検出（改良版）
+- `scan_context_node` - Scan Contextループ検出
+
+**パラメータ:**
+| パラメータ | デフォルト | 説明 |
+|-----------|----------|------|
+| `num_robots` | `3` | ロボット数 |
+| `num_ring` | `120` | リング数 |
+| `num_sector` | `120` | セクター数 |
+| `dist_threshold` | `0.50` | 記述子距離閾値 |
+| `icp_fitness_threshold` | `0.13` | ICP適合度閾値 |
+| `icp_max_distance` | `5.0` | ICP最大対応距離 (m) |
+
+**使い分け:**
+- `ring_node`: 標準的なループ検出
+- `ring_plusplus_node`: 回転・並進推定が改良された版
+- `scan_context_node`: 古典的だが高速な手法
+
 ## トピック一覧
 
 ### ロボットごとのトピック (robot_N名前空間)
