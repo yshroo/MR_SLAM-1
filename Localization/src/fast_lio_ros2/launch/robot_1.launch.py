@@ -18,7 +18,7 @@ def generate_launch_description():
     # Declare launch arguments
     config_file_arg = DeclareLaunchArgument(
         'config_file',
-        default_value=PathJoinSubstitution([pkg_share, 'config', 'velodyne.yaml']),
+        default_value=PathJoinSubstitution([pkg_share, 'config', 'velodyne_ros2.yaml']),
         description='Path to the config file'
     )
 
@@ -52,9 +52,26 @@ def generate_launch_description():
         ]
     )
 
+    # LIO Publisher node (keyframe extraction)
+    lio_publisher_node = Node(
+        package='fast_lio_ros2',
+        executable='lio_publisher_ros2',
+        name='lio_publisher',
+        namespace=LaunchConfiguration('namespace'),
+        output='screen',
+        parameters=[
+            {'use_sim_time': LaunchConfiguration('use_sim_time')},
+            {'namespace': LaunchConfiguration('namespace')},
+            {'dis_th': 1.0},
+            {'sensor_name': 'velodyne'},
+            {'voxel_size': 0.2},
+        ],
+    )
+
     return LaunchDescription([
         config_file_arg,
         namespace_arg,
         use_sim_time_arg,
         fast_lio_node,
+        lio_publisher_node,
     ])

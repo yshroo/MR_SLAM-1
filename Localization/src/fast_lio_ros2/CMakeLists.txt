@@ -42,6 +42,7 @@ find_package(tf2_eigen REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(pcl_conversions REQUIRED)
 find_package(visualization_msgs REQUIRED)
+find_package(dislam_msgs_ros2 REQUIRED)
 
 find_package(Eigen3 REQUIRED)
 find_package(PCL REQUIRED COMPONENTS common io filters)
@@ -162,6 +163,41 @@ if(SOURCES_EXIST)
   )
 else()
   message(STATUS "FAST_LIO ROS 2 source files not yet created - skipping executable build")
+endif()
+
+# LIO Publisher node (always build if source exists)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/lio_publisher_ros2.cpp")
+  add_executable(lio_publisher_ros2
+    src/lio_publisher_ros2.cpp
+  )
+
+  target_link_libraries(lio_publisher_ros2
+    ${PCL_LIBRARIES}
+  )
+
+  # macOS: Link Python explicitly to resolve flat namespace symbols
+  if(APPLE AND Python3_LIBRARIES)
+    target_link_libraries(lio_publisher_ros2 ${Python3_LIBRARIES})
+  endif()
+
+  ament_target_dependencies(lio_publisher_ros2
+    rclcpp
+    std_msgs
+    sensor_msgs
+    geometry_msgs
+    nav_msgs
+    tf2
+    tf2_ros
+    tf2_eigen
+    tf2_geometry_msgs
+    pcl_conversions
+    dislam_msgs_ros2
+  )
+
+  install(TARGETS
+    lio_publisher_ros2
+    DESTINATION lib/${PROJECT_NAME}
+  )
 endif()
 
 # Install launch files

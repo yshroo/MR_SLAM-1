@@ -6,13 +6,13 @@
       imu_topic: "/imu/data"
       time_sync_en: false
 
-    # Preprocessing
+    # Preprocessor settings
     preprocess:
-      lidar_type: 2  # 1: Livox, 2: Velodyne, 3: Ouster
+      lidar_type: 2
       scan_line: 32
       blind: 4.0
 
-    # Mapping parameters
+    # Mapping settings
     mapping:
       acc_cov: 0.1
       gyr_cov: 0.1
@@ -24,24 +24,18 @@
       extrinsic_T: [0.0, 0.0, 0.28]
       extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
 
-    # Filter sizes
-    filter:
-      filter_size_corner: 0.5
-      filter_size_surf: 0.5
-      filter_size_map: 0.5
-      cube_side_length: 200.0
-
-    # Max iterations
-    max_iteration: 4
-
-    # Publishing
+    # Publishing settings
     publish:
-      path_en: true
+      path_en: false
       scan_publish_en: true
       dense_publish_en: true
       scan_bodyframe_pub_en: true
 
-    # PCD saving
+    # PCD save settings
     pcd_save:
       pcd_save_en: false
       interval: -1
+
+    # General settings
+    max_iteration: 4
+    map_file_path: ""
