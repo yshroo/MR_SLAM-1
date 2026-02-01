@@ -1,0 +1,26 @@
+# Example Nav2 costmap layer configuration for costmap_converter_ros2 plugins.
+#
+# This file is *not* loaded automatically. Copy the relevant section into your
+# Nav2 params file (e.g. nav2_params.yaml) and adjust topic names / thresholds.
+#
+# Typical Nav2 structure (global_costmap shown; local_costmap is similar):
+#
+# global_costmap:
+#   global_costmap:
+#     ros__parameters:
+#       plugins: ["static_layer", "inflation_layer", "pointmap_layer", "elevationmap_layer"]
+#       pointmap_layer:
+#         plugin: "costmap_converter_ros2::PointMapLayer"
+#         enabled: true
+#         source_topic: "/global_map"
+#         opt_topic: "/opt"
+#         # Use exactly one of the following threshold modes:
+#         travers_thresh: -10.0   # traversability threshold mode (default: -10.0 means "unset")
+#         z_thresh: -1000.0       # height threshold mode (default: -1000.0 means "unset")
+#       elevationmap_layer:
+#         plugin: "costmap_converter_ros2::ElevationMapLayer"
+#         enabled: true
+#         source_topic: "/elevation_map"
+#         occupied_thresh: 65
+#         free_thresh: 25
+

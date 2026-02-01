@@ -1,0 +1,17 @@
+# Example parameters for `global_manager_ros2`.
+#
+# This file is not loaded automatically. Use it from a launch file, e.g.:
+#   parameters=[PathJoinSubstitution([FindPackageShare('global_manager_ros2'),
+#                                    'config', 'global_manager_example.yaml'])]
+#
+global_manager:
+  ros__parameters:
+    global_map_frame: "map"
+    discovery_rate: 1.0
+    composing_rate: 0.5
+    tf_publish_rate: 10.0
+    publish_tf: true
+    loop_closure_enable: true
+    submap_voxel_leaf_size: 0.4
+    use_sim_time: false
+

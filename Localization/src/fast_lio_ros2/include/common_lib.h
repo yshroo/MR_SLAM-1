@@ -5,6 +5,8 @@
 #define COMMON_LIB_H
 
 #include <so3_math.h>
+#include <deque>
+#include <vector>
 #include <Eigen/Eigen>
 #include <pcl/point_types.h>
 #include <pcl/point_cloud.h>

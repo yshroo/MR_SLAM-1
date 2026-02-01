@@ -10,7 +10,7 @@
 #include <string>
 
 #include "rclcpp/rclcpp.hpp"
-#include "nav2_costmap_2d/layer.hpp"
+#include "nav2_costmap_2d/costmap_layer.hpp"
 #include "nav2_costmap_2d/layered_costmap.hpp"
 #include "nav_msgs/msg/occupancy_grid.hpp"
 #include "sensor_msgs/msg/point_cloud2.hpp"
@@ -24,7 +24,7 @@ namespace costmap_converter_ros2
  * This is a simplified version that works with OccupancyGrid messages.
  * For full grid_map support, grid_map_ros2 would need to be integrated.
  */
-class ElevationMapLayer : public nav2_costmap_2d::Layer
+class ElevationMapLayer : public nav2_costmap_2d::CostmapLayer
 {
 public:
     ElevationMapLayer();

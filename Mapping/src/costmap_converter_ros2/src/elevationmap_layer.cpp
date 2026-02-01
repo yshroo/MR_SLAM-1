@@ -137,7 +137,7 @@ void ElevationMapLayer::updateBounds(
         map_available_ = false;
     }
 
-    updateFootprint(robot_x, robot_y, robot_yaw, min_x, min_y, max_x, max_y);
+    // Footprint clearing is handled by the master costmap in Nav2.
 }
 
 void ElevationMapLayer::updateCosts(

@@ -10,7 +10,7 @@
 #include <string>
 
 #include "rclcpp/rclcpp.hpp"
-#include "nav2_costmap_2d/layer.hpp"
+#include "nav2_costmap_2d/costmap_layer.hpp"
 #include "nav2_costmap_2d/layered_costmap.hpp"
 #include "sensor_msgs/msg/point_cloud2.hpp"
 #include "std_msgs/msg/bool.hpp"
@@ -29,7 +29,7 @@ namespace costmap_converter_ros2
  * This layer subscribes to a point cloud topic and marks cells as obstacles
  * based on traversability or height thresholds.
  */
-class PointMapLayer : public nav2_costmap_2d::Layer
+class PointMapLayer : public nav2_costmap_2d::CostmapLayer
 {
 public:
     PointMapLayer();

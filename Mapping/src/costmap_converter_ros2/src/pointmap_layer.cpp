@@ -177,7 +177,6 @@ void PointMapLayer::updateBounds(
             touch(px, py, min_x, min_y, max_x, max_y);
         }
 
-        updateFootprint(robot_x, robot_y, robot_yaw, min_x, min_y, max_x, max_y);
         is_updated_ = false;
     }
 
